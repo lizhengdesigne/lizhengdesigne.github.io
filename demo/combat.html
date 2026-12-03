@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>位置回合制 · 可玩切片 v0.1</title>
+<style>
+  :root{
+    --bg:#12161c; --panel:#1a1f28; --line:#2a3340; --cell:#212836;
+    --ink:#e6ebf2; --muted:#8b97a8;
+    --player:#4f8fd6; --enemy:#cf6a5c;
+    --accent:#d9a441; --good:#63b37a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    display:flex; justify-content:center; padding:28px 20px 48px;
+  }
+  .wrap{width:100%; max-width:920px}
+  header{margin-bottom:20px}
+  h1{font-size:19px; margin:0 0 6px; letter-spacing:.5px}
+  .sub{font-size:12.5px; color:var(--muted); line-height:1.6}
+  .sub b{color:var(--accent); font-weight:600}
+
+  .main{display:flex; gap:22px; align-items:flex-start}
+  @media (max-width:780px){ .main{flex-direction:column} }
+
+  .boardbox{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px}
+  .board{display:grid; grid-template-columns:repeat(5,76px); grid-template-rows:repeat(5,76px); gap:6px}
+
+  .cell{
+    position:relative; width:76px; height:76px; border-radius:8px;
+    background:var(--cell); border:1px solid transparent;
+    transition:background .12s, border-color .12s;
+  }
+  .cell.dark{background:#1d2430}
+  .cell.reach{cursor:pointer; background:#243447; border-color:#3d5f85}
+  .cell.reach:hover{background:#2b4360}
+  .cell.target{cursor:crosshair; border-color:#d98b81; box-shadow:inset 0 0 0 1px #d98b81}
+
+  .unit{
+    position:absolute; left:9px; top:9px; width:58px; height:58px; border-radius:50%;
+    display:grid; place-items:center; font-size:15px; font-weight:700; color:#0d1116;
+    box-shadow:0 2px 10px rgba(0,0,0,.45);
+  }
+  .unit.player{background:var(--player)}
+  .unit.enemy{background:var(--enemy)}
+  .unit.dead{opacity:.18}
+  .pip{position:absolute; width:0; height:0; border:7px solid transparent}
+  .pip.up{top:-4px; left:50%; margin-left:-7px; border-bottom-color:inherit; border-top:0}
+  .pip.down{bottom:-4px; left:50%; margin-left:-7px; border-top-color:inherit; border-bottom:0}
+  .pip.left{left:-4px; top:50%; margin-top:-7px; border-right-color:inherit; border-left:0}
+  .pip.right{right:-4px; top:50%; margin-top:-7px; border-left-color:inherit; border-right:0}
+
+  .side{flex:1; min-width:250px; display:flex; flex-direction:column; gap:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .card h2{font-size:12px; letter-spacing:1.2px; color:var(--muted); margin:0 0 10px; font-weight:600}
+
+  .row{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; padding:4px 0}
+  .row .name{font-weight:600}
+  .row .num{font-variant-numeric:tabular-nums; color:var(--muted)}
+  .bar{height:5px; border-radius:3px; background:#2a3340; overflow:hidden; margin:2px 0 8px}
+  .bar i{display:block; height:100%; border-radius:3px; transition:width .25s}
+  .bar.p i{background:var(--player)}
+  .bar.e i{background:var(--enemy)}
+
+  .hint{font-size:13px; line-height:1.75; color:var(--ink); min-height:46px}
+  .hint b{color:var(--accent)}
+
+  .btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  button{
+    font:inherit; font-size:13px; padding:9px 14px; border-radius:8px; cursor:pointer;
+    background:#253040; color:var(--ink); border:1px solid #34435a;
+  }
+  button:hover{background:#2c3a4e}
+  button.primary{background:#2f5f96; border-color:#3d74b0}
+  button.primary:hover{background:#356aa6}
+  button:disabled{opacity:.35; cursor:not-allowed}
+
+  .log{font-size:12.5px; line-height:1.75; color:var(--muted); max-height:180px; overflow:auto}
+  .log div{padding:3px 0; border-bottom:1px solid #222a35}
+  .log div:last-child{border-bottom:0}
+  .log b{color:var(--ink); font-weight:600}
+  .log .dmg{color:#e08a7d}
+  .log .good{color:var(--good)}
+
+  details{margin-top:18px; font-size:13px; color:var(--muted); line-height:1.85}
+  summary{cursor:pointer; color:var(--ink); font-weight:600; outline:none}
+  details ul{margin:10px 0 0; padding-left:20px}
+  details code{background:#222a35; padding:1px 6px; border-radius:4px; color:var(--accent)}
+
+  .over{position:fixed; inset:0; background:rgba(10,13,18,.82); display:grid; place-items:center; z-index:20}
+  .over .box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px 34px; text-align:center; max-width:360px}
+  .over h3{margin:0 0 8px; font-size:20px}
+  .over p{margin:0 0 18px; color:var(--muted); font-size:13px; line-height:1.7}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>位置回合制 · 可玩切片 v0.1</h1>
+    <div class="sub">
+      一个 1–3 分钟的最小循环：<b>绕到背后打，同时别让人绕到你背后。</b>
+      受击后会强制转向攻击者，所以被两个方向夹住时，你只能护住一边。
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="boardbox"><div class="board" id="board"></div></div>
+
+    <div class="side">
+      <div class="card">
+        <h2>状态</h2>
+        <div id="hud"></div>
+      </div>
+      <div class="card">
+        <h2>提示</h2>
+        <div class="hint" id="hint">点击你的剑士开始行动。</div>
+        <div class="btns" id="btns"></div>
+      </div>
+      <div class="card">
+        <h2>战斗记录</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>规则说明（这就是这版 demo 想验证的东西）</summary>
+    <ul>
+      <li>网格 5×5，每回合：<b>移动 → 选择朝向 → 攻击（可选）</b>。</li>
+      <li>每个单位有朝向。攻击方向由<b>攻击者相对防守者的位置</b>决定：正面 ×1.0，侧面 ×1.5，背后 ×2.0。</li>
+      <li>受到攻击后，防守者<b>强制转向攻击者</b>。所以连续背刺同一个目标不成立——但你转身保护一边，另一边就露出来了。</li>
+      <li>剑士：HP 20 / 攻击 4 / 移动 2。卫兵：HP 8 / 攻击 3 / 移动 2。</li>
+      <li>剑士背后一击 4×2 = 8，正好一击秒掉一个卫兵。这是这版 demo 的核心诱惑。</li>
+      <li>伤害取整：<code>round(攻击力 × 倍率)</code>，最低 1。</li>
+    </ul>
+    <p style="margin:14px 0 0">标题里的「可玩切片」指的就是这个：<b>只有一条规则、一个循环、两分钟一局</b>。它不证明你能做完一款游戏，它证明这条规则真的转得动——以及它到底有没有意思。</p>
+  </details>
+
+</div>
+
+<script>
+/* ===== LOGIC-START ===== */
+const N = 5;
+const DIRS = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] };
+const OPP = { up:'down', down:'up', left:'right', right:'left' };
+
+function createState(){
+  return {
+    turn: 1,
+    units: [
+      { id:'p1', side:'player', name:'剑士', hp:20, maxhp:20, atk:4, mov:2, x:2, y:4, face:'up', alive:true },
+      { id:'e1', side:'enemy', name:'卫兵甲', hp:8, maxhp:8, atk:3, mov:2, x:0, y:2, face:'down', alive:true },
+      { id:'e2', side:'enemy', name:'卫兵乙', hp:8, maxhp:8, atk:3, mov:2, x:4, y:2, face:'down', alive:true }
+    ]
+  };
+}
+
+function unitAt(state, x, y){
+  return state.units.find(u => u.alive && u.x === x && u.y === y) || null;
+}
+
+function dirBetween(from, to){
+  const dx = to.x - from.x, dy = to.y - from.y;
+  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+  return dy > 0 ? 'down' : 'up';
+}
+
+function angleOf(attacker, defender){
+  const side = dirBetween(defender, attacker);
+  if (side === defender.face) return 'front';
+  if (side === OPP[defender.face]) return 'back';
+  return 'side';
+}
+
+const MULT = { front:1, side:1.5, back:2 };
+
+function damageOf(atk, angle){
+  return Math.max(1, Math.round(atk * MULT[angle]));
+}
+
+function reachable(state, unit){
+  const blocked = new Set(
+    state.units.filter(u => u.alive && u.id !== unit.id).map(u => u.x + ',' + u.y)
+  );
+  const start = { x:unit.x, y:unit.y, d:0 };
+  const out = [start];
+  const seen = new Set([start.x + ',' + start.y]);
+  const queue = [start];
+  while (queue.length){
+    const cur = queue.shift();
+    if (cur.d >= unit.mov) continue;
+    for (const k in DIRS){
+      const nx = cur.x + DIRS[k][0], ny = cur.y + DIRS[k][1];
+      if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+      const key = nx + ',' + ny;
+      if (seen.has(key) || blocked.has(key)) continue;
+      seen.add(key);
+      const next = { x:nx, y:ny, d:cur.d + 1 };
+      out.push(next); queue.push(next);
+    }
+  }
+  return out;
+}
+
+function performAttack(state, attacker, defender){
+  const angle = angleOf(attacker, defender);
+  const dmg = damageOf(attacker.atk, angle);
+  defender.hp = Math.max(0, defender.hp - dmg);
+  defender.face = dirBetween(defender, attacker);
+  if (defender.hp === 0) defender.alive = false;
+  return { angle, dmg, dead: !defender.alive };
+}
+
+function planEnemyAction(state, enemy){
+  const target = state.units.find(u => u.side === 'player' && u.alive);
+  if (!target) return null;
+
+  const cells = reachable(state, enemy);
+  let best = null;
+  for (const c of cells){
+    const dist = Math.abs(c.x - target.x) + Math.abs(c.y - target.y);
+    let score = dist * 10;
+    if (dist === 1){
+      const side = dirBetween(target, c);
+      if (side === OPP[target.face]) score -= 8;
+      else if (side !== target.face) score -= 4;
+    }
+    if (!best || score < best.score) best = { x:c.x, y:c.y, score, dist };
+  }
+
+  const move = (best.x === enemy.x && best.y === enemy.y) ? null : { x:best.x, y:best.y };
+  const after = move || { x:enemy.x, y:enemy.y };
+  const distAfter = Math.abs(after.x - target.x) + Math.abs(after.y - target.y);
+  const attack = distAfter === 1 ? target.id : null;
+  const face = dirBetween(after, target);
+  return { move, attack, face };
+}
+
+function checkEnd(state){
+  const player = state.units.find(u => u.side === 'player');
+  const enemies = state.units.filter(u => u.side === 'enemy' && u.alive);
+  if (!player.alive) return 'lose';
+  if (enemies.length === 0) return 'win';
+  return null;
+}
+/* ===== LOGIC-END ===== */
+
+/* ---------- 界面 ---------- */
+const boardEl = document.getElementById('board');
+const hudEl   = document.getElementById('hud');
+const hintEl  = document.getElementById('hint');
+const btnsEl  = document.getElementById('btns');
+const logEl   = document.getElementById('log');
+
+let state, phase, reach, pendingFace, log;
+
+const LABEL = { front:'正面', side:'侧面', back:'背后' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function reset(){
+  state = createState();
+  phase = 'idle';
+  reach = [];
+  pendingFace = null;
+  log = [];
+  document.querySelectorAll('.over').forEach(n => n.remove());
+  push('战斗开始。剑士先手。');
+  render();
+}
+
+function push(text){
+  log.unshift(text);
+  if (log.length > 40) log.pop();
+}
+
+function playerUnit(){ return state.units.find(u => u.side === 'player'); }
+function enemies(){ return state.units.filter(u => u.side === 'enemy' && u.alive); }
+
+function render(){
+  boardEl.innerHTML = '';
+  for (let y = 0; y < N; y++){
+    for (let x = 0; x < N; x++){
+      const cell = document.createElement('div');
+      cell.className = 'cell' + ((x + y) % 2 ? ' dark' : '');
+
+      if (phase === 'move' && reach.some(c => c.x === x && c.y === y)) cell.classList.add('reach');
+      if (phase === 'attack' && unitAt(state, x, y)?.side === 'enemy'){
+        const p = playerUnit();
+        if (Math.abs(p.x - x) + Math.abs(p.y - y) === 1) cell.classList.add('target');
+      }
+
+      const u = unitAt(state, x, y);
+      if (u){
+        const el = document.createElement('div');
+        el.className = 'unit ' + u.side + (u.alive ? '' : ' dead');
+        el.textContent = u.hp;
+        const pip = document.createElement('i');
+        pip.className = 'pip ' + u.face;
+        pip.style.color = u.side === 'player' ? '#2f6396' : '#8f4238';
+        el.appendChild(pip);
+        cell.appendChild(el);
+      }
+
+      cell.addEventListener('click', () => onClick(x, y));
+      boardEl.appendChild(cell);
+    }
+  }
+  renderHud();
+  renderHint();
+  renderLog();
+}
+
+function renderHud(){
+  const p = playerUnit();
+  let html = '';
+  html += `<div class="row"><span class="name" style="color:var(--player)">剑士</span>
+           <span class="num">${p.hp} / ${p.maxhp}</span></div>
+           <div class="bar p"><i style="width:${p.hp / p.maxhp * 100}%"></i></div>`;
+  for (const e of state.units.filter(u => u.side === 'enemy')){
+    html += `<div class="row"><span class="name" style="color:${e.alive ? 'var(--enemy)' : 'var(--muted)'}">${e.name}${e.alive ? '' : '（已倒下）'}</span>
+             <span class="num">${e.hp} / ${e.maxhp}</span></div>
+             <div class="bar e"><i style="width:${e.hp / e.maxhp * 100}%"></i></div>`;
+  }
+  html += `<div class="row"><span class="name" style="color:var(--muted)">回合</span><span class="num">${state.turn}</span></div>`;
+  hudEl.innerHTML = html;
+}
+
+function renderHint(){
+  const p = playerUnit();
+  const map = {
+    idle:   '点击你的<b>剑士</b>开始行动。',
+    move:   '点击高亮格子移动（也可以点原地不动）。',
+    face:   '选择朝向。<b>朝向决定别人从哪边打你会不会暴击。</b>',
+    attack: '点击相邻的卫兵攻击，或结束回合。',
+    busy:   '结算中……',
+    enemy:  '敌方行动中……',
+    over:   '本局结束。'
+  };
+  hintEl.innerHTML = map[phase] || '';
+  if (phase === 'attack'){
+    const p2 = playerUnit();
+    const adj = enemies().filter(e => Math.abs(e.x - p2.x) + Math.abs(e.y - p2.y) === 1);
+    if (adj.length === 0) hintEl.innerHTML = '没有相邻敌人，可以结束回合。';
+  }
+  if (phase === 'face' && pendingFace){
+    hintEl.innerHTML = '朝向已选：<b>' + LABEL[pendingFace] + '</b>';
+  }
+  renderBtns();
+}
+
+function renderBtns(){
+  btnsEl.innerHTML = '';
+  const add = (label, fn, primary) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (primary) b.className = 'primary';
+    b.onclick = fn;
+    btnsEl.appendChild(b);
+  };
+  if (phase === 'face'){
+    for (const d of ['up', 'down', 'left', 'right']){
+      add('朝' + { up:'上', down:'下', left:'左', right:'右' }[d], () => chooseFace(d));
+    }
+  }
+  if (phase === 'attack'){
+    add('结束回合', endPlayerTurn, true);
+  }
+  if (phase === 'over'){
+    add('再来一局', reset, true);
+  }
+  if (phase === 'idle' || phase === 'move'){
+    add('重新开始', reset);
+  }
+}
+
+function renderLog(){
+  logEl.innerHTML = log.map(t => '<div>' + t + '</div>').join('');
+}
+
+function onClick(x, y){
+  if (phase === 'idle'){
+    const u = unitAt(state, x, y);
+    if (u && u.side === 'player'){
+      phase = 'move';
+      reach = reachable(state, u);
+      render();
+    }
+    return;
+  }
+  if (phase === 'move'){
+    if (!reach.some(c => c.x === x && c.y === y)) return;
+    const p = playerUnit();
+    p.x = x; p.y = y;
+    phase = 'face';
+    pendingFace = null;
+    render();
+    return;
+  }
+  if (phase === 'attack'){
+    const target = unitAt(state, x, y);
+    const p = playerUnit();
+    if (!target || target.side !== 'enemy') return;
+    if (Math.abs(p.x - x) + Math.abs(p.y - y) !== 1) return;
+    const r = performAttack(state, p, target);
+    push(`剑士从<b>${LABEL[r.angle]}</b>攻击 ${target.name}：4 × ${MULT[r.angle]} = <span class="dmg">${r.dmg}</span>`
+         + (r.dead ? `　<span class="good">${target.name} 倒下</span>` : ''));
+    phase = 'busy';
+    render();
+    if (checkEnd(state)) return finish(checkEnd(state));
+    setTimeout(endPlayerTurn, 460);
+  }
+}
+
+function chooseFace(d){
+  const p = playerUnit();
+  p.face = d;
+  pendingFace = d;
+  phase = 'attack';
+  render();
+  if (checkEnd(state)) return finish(checkEnd(state));
+  const adj = enemies().filter(e => Math.abs(e.x - p.x) + Math.abs(e.y - p.y) === 1);
+  if (adj.length === 0){
+    push('周围没有敌人，回合结束。');
+    setTimeout(endPlayerTurn, 480);
+  }
+}
+
+function endPlayerTurn(){
+  phase = 'enemy';
+  render();
+  enemyTurn();
+}
+
+async function enemyTurn(){
+  for (const e of enemies()){
+    if (checkEnd(state)) return finish(checkEnd(state));
+    await sleep(340);
+    const plan = planEnemyAction(state, e);
+    if (!plan) break;
+
+    if (plan.move){
+      e.x = plan.move.x; e.y = plan.move.y;
+      render();
+      await sleep(260);
+    }
+    if (plan.face) e.face = plan.face;
+
+    if (plan.attack){
+      const target = state.units.find(u => u.id === plan.attack);
+      const r = performAttack(state, e, target);
+      push(`${e.name} 从<b>${LABEL[r.angle]}</b>攻击 剑士：3 × ${MULT[r.angle]} = <span class="dmg">${r.dmg}</span>`
+           + `　<span class="good">剑士转向 ${e.name}</span>`);
+    }
+    render();
+    await sleep(220);
+  }
+
+  const over = checkEnd(state);
+  if (over) return finish(over);
+
+  state.turn += 1;
+  phase = 'idle';
+  reach = [];
+  pendingFace = null;
+  render();
+  push(`—— 第 ${state.turn} 回合 ——`);
+}
+
+function finish(result){
+  phase = 'over';
+  render();
+  const win = result === 'win';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'over';
+
+  const box = document.createElement('div');
+  box.className = 'box';
+
+  const h = document.createElement('h3');
+  h.style.color = win ? 'var(--good)' : 'var(--enemy)';
+  h.textContent = win ? '清场' : '倒下';
+
+  const p1 = document.createElement('p');
+  p1.textContent = win
+    ? '你在第 ' + state.turn + ' 回合结束战斗。'
+    : '你在第 ' + state.turn + ' 回合被击倒。';
+
+  const p2 = document.createElement('p');
+  p2.textContent = win
+    ? '回头看看：你靠的是数值，还是位置？'
+    : '回头看看：是在哪一步把背后交出去的？';
+
+  const again = document.createElement('button');
+  again.className = 'primary';
+  again.textContent = '再来一局';
+  again.onclick = reset;
+
+  box.appendChild(h);
+  box.appendChild(p1);
+  box.appendChild(p2);
+  box.appendChild(again);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+}
+
+reset();
+</script>
+</body>
+</html>
