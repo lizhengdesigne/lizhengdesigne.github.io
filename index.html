@@ -1,114 +1,218 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>李铮 · 游戏策划</title>
-<style>
-  :root{
-    --paper:#f7f4ee; --ink:#1b1a17; --muted:#6e675c; --dim:#9a917f;
-    --line:#ddd6c8; --accent:#b4432c;
-    --serif:Georgia,"Songti SC","SimSun",serif;
-    --sans:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:var(--sans); font-size:16px; line-height:1.85;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit; text-decoration:none}
-  .wrap{max-width:760px; margin:0 auto; padding:0 28px}
-
-  header{padding:80px 0 26px}
-  .eyebrow{font-size:11px; letter-spacing:3.5px; color:var(--accent); margin-bottom:20px}
-  h1{
-    font-family:var(--serif); font-weight:400; font-size:clamp(38px,7vw,56px);
-    margin:0 0 6px; letter-spacing:-.5px; line-height:1.15;
-  }
-  .role{color:var(--muted); font-size:15px; letter-spacing:.5px; margin-bottom:24px}
-  .tagline{
-    font-family:var(--serif); font-size:19px; line-height:1.9;
-    color:#2e2b26; margin:0 0 28px; max-width:560px;
-  }
-  .meta{display:flex; flex-wrap:wrap; gap:8px 28px; font-size:14px; color:var(--muted)}
-  .meta b{color:var(--ink); font-weight:600; margin-right:6px}
-
-  section{padding:38px 0 6px}
-  h2{
-    font-family:var(--serif); font-weight:400; font-size:13px; letter-spacing:2px;
-    color:var(--dim); border-top:1px solid var(--ink); padding-top:14px;
-    margin:0 0 6px;
-  }
-
-  .item{padding:18px 0; border-bottom:1px solid var(--line)}
-  .item:last-child{border-bottom:0}
-  .item h3{font-family:var(--serif); font-weight:400; font-size:19px; margin:0 0 4px}
-  .item p{margin:0; color:var(--muted); font-size:14.5px}
-  .item .go{display:inline-block; margin-top:6px; font-size:13.5px; color:var(--accent)}
-  .item .go:hover{border-bottom:1px solid var(--accent)}
-
-  .row{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .row .k{color:var(--dim); font-size:12.5px; letter-spacing:1px}
-  .row a:hover{color:var(--accent)}
-
-  footer{
-    margin-top:56px; padding:22px 0 60px; border-top:1px solid var(--ink);
-    color:var(--dim); font-size:12.5px; letter-spacing:.4px;
-    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
-  }
-</style>
-</head>
-<body>
-
-<div class="wrap">
-
-  <header>
-    <div class="eyebrow">GAME DESIGN · 2028</div>
-    <h1>李铮</h1>
-    <div class="role">游戏策划 · 数值 / 系统方向 · 求职中</div>
-
-    <p class="tagline">用统计与建模，把游戏里的取舍算清楚。</p>
-
-    <div class="meta">
-      <span><b>学校</b>天津财经大学 · 国民经济学 硕士</span>
-      <span><b>城市</b>天津 / 北京</span>
-    </div>
-  </header>
-
-  <section>
-    <h2>作品</h2>
-
-    <div class="item">
-      <h3>《聚落 · 十天》双路径资源分配模拟</h3>
-      <p>十天内把村子升级为镇，玩家在和平生产与野外战斗之间分配体力。用自动模拟跑六种打法，反过来验证平衡。</p>
-    </div>
-
-    <div class="item">
-      <h3>平台关卡白模：教学 → 施压 → 收尾</h3>
-      <p>一张字符画关卡，重点是节奏而非画面；内置动线记录，能看见玩家实际怎么走、死在哪。</p>
-    </div>
-
-    <div class="item">
-      <h3>位置回合制：朝向决定伤害</h3>
-      <p>两条规则咬合出一个策略困局：正面 / 侧面 / 背后伤害不同，挨打后强制转向攻击者。</p>
-      <a class="go" href="demo/combat.html">直接开玩 →</a>
-    </div>
-  </section>
-
-  <section>
-    <h2>联系</h2>
-    <div class="row"><span class="k">邮箱</span><span><a href="mailto:liz200216@163.com">liz200216@163.com</a></span></div>
-    <div class="row"><span class="k">电话</span><span>16622555150</span></div>
-    <div class="row"><span class="k">简历</span><span><a href="resume.pdf">PDF 下载</a></span></div>
-  </section>
-
-  <footer>
-    <span>李铮 · 游戏策划</span>
-    <span>本页作品均为个人独立完成</span>
-  </footer>
-
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>李铮 · 游戏策划与运营作品集</title><link rel="stylesheet" href="style.css?v=galgame"><link rel="stylesheet" href="detail.css"></head>
+<body id="top"><nav aria-label="主导航"><div class="wrap"><a href="#top" class="brand"><i class="mark" aria-hidden="true"></i>LI ZHENG</a><div class="links"><a class="navlink" href="#works">作品</a><a class="navlink" href="#games">游戏经历</a><a class="navlink contact-link" href="#contact">联系</a><a class="pill" href="resume.pdf" download>简历 ↓</a></div></div></nav>
+<main class="wrap"><header class="hero"><div><div class="status">寻找实习</div><h1>李铮</h1><div class="roman" lang="en">Li Zheng</div><p class="role">数值策划 · 系统策划 · 游戏运营</p><p class="bio">天津财经大学 · 国民经济学硕士 · 2028 届<br>我用数据建模和游戏原型研究玩家的选择。<br>我写的《龙族：卡塞尔之门》攻略两次获官方选用。</p><div class="actions"><a class="button primary" href="#works">浏览作品 ↓</a><a class="button" href="#contact">联系我</a></div></div>
+<button type="button" class="stage" aria-label="山谷驿站项目详情" aria-controls="valley" aria-expanded="false"><img class="art" src="cover.webp" alt="柳驿封面插画，商车驶过山谷石桥，停在红瓦客栈前" width="1672" height="941" fetchpriority="high"><span class="art-head"><b>代表作品</b></span><span class="art-foot"><span><strong>山谷驿站</strong><small>模拟经营 · 查看视频与策划案</small></span><span class="arr" aria-hidden="true">↓</span></span></button></header>
+<section id="works"><div class="titlebar"><h2>作品选集<span class="eng" lang="en">Selected works</span></h2><button class="project-link" type="button" aria-controls="valley" aria-expanded="false">山谷驿站 <span>查看详情</span><i aria-hidden="true">＋</i></button></div>
+<article id="valley" aria-labelledby="valley-title" hidden>
+<div class="valley-menu" role="group" aria-label="山谷驿站项目目录">
+<a data-jump href="#overview">项目概览</a>
+<a data-jump href="#design">设计案例</a>
+<a data-jump href="#model">经济模拟</a>
+<a data-jump href="#files">项目资料</a>
+<button type="button" data-close>收起<span>详情</span> <b aria-hidden="true">×</b></button>
 </div>
-</body>
-</html>
+<header class="opening" id="overview">
+<div class="name"><div class="eyebrow">个人项目 <i></i> 2.5D 模拟经营 <i></i> Godot 4</div>
+<h2 id="valley-title">山谷驿站</h2><div class="roman" lang="en">Valley Station</div></div>
+<div class="movie">
+<video tabindex="-1" playsinline controls preload="none" src="tour.mp4" aria-label="山谷驿站实机画面导览"></video>
+<button id="play" type="button" aria-label="播放 28 秒实机画面导览">
+<img loading="lazy" src="plaza.png" alt="柳驿广场上的村民、商队公告牌和杂货摊">
+<span class="playmark"><svg viewBox="0 0 24 24" width="28" aria-hidden="true"><path fill="currentColor" d="M6 3.6Q6 2 7.6 2.8L21 11Q22.5 12 21 13L7.6 21.2Q6 22 6 20.4Z"/></svg></span>
+<span class="strip"><b>实机画面导览</b><time datetime="PT28S">00:28</time></span></button>
+<a class="fallback" hidden href="tour.mp4">打开视频文件 ↗</a>
+</div>
+<div class="lead">
+<p>玩家要修通塌方的山路，让商队重回柳驿。我围绕修路、接单和开店设计了资源消耗与升级价格，又模拟了 5 种经营策略，比较各自的结余和开市时间。</p>
+<div class="actions"><a class="button primary" href="#design" data-jump>看设计案例 <span>↓</span></a><a class="button" href="#files" data-jump>策划案与试玩版 <span>↘</span></a></div>
+</div></header>
+<ol class="journey" aria-label="主线进程">
+<li><span class="sprite trees"><img loading="lazy" src="legend_willow.svg" alt=""><img loading="lazy" src="o_rock.png" alt=""></span>采集木石</li>
+<li><span class="sprite"><img loading="lazy" src="o_sign.png" alt=""></span>修通驿道</li>
+<li><span class="sprite"><img loading="lazy" src="wagon_home.svg" alt=""></span>交付订单</li>
+<li><span class="sprite"><img loading="lazy" src="inn.svg" alt=""></span>开设客栈</li>
+<li><span class="sprite"><img loading="lazy" src="merchant_stall.svg" alt=""></span>重开集市</li>
+</ol>
+<section id="design" class="story">
+<div class="copy"><div class="number"><span>01</span>系统设计 · 新手引导</div>
+<h3>第一趟只要交 4 件材料</h3>
+<p>修通望口要 16 份木料和 10 份石料，初始背包却只能装 24 件。如果等到交齐才让路况发生变化，玩家跑完第一趟，眼前还是一堆碎石。</p>
+<p>我把修路分成了两步。先交任意 4 件木石，玩家就能走便道穿过塌方处。剩下 22 件可以一次装进空背包，交齐后，第一辆商车才会进村。</p>
+</div>
+<figure class="roadview">
+<div class="frame"><img loading="lazy" src="road.png" alt="路障移除，第一辆商车经过望口" id="roadimg"></div>
+<div class="choices" role="group" aria-label="切换修路阶段"><button type="button" aria-pressed="false">修复前</button><button type="button" aria-pressed="false">便道开放</button><button type="button" aria-pressed="true">商车通行</button></div>
+</figure>
+</section>
+<section class="story reversed">
+<div class="copy"><div class="number"><span>02</span>数值设计 · 升级取舍</div>
+<h3>花 60 金扩包，能少跑几趟？</h3>
+<p>修跨溪桥需要 36 份木料和 20 份石料。手里刚攒够 60 金，可以花 35 金先升级斧头，也可以全部拿去扩包。</p>
+<p>如果缺的是木头，升级斧头能让每棵树多产一份。要是木石都备齐了，扩包就能直接省下一趟路。这时我更愿意看一眼仓库里还缺什么，再决定钱怎么花。</p></div>
+<div class="transport">
+<div class="bagtop"><img loading="lazy" src="depot.svg" alt=""><div><b>跨溪桥备料</b><small>木料 36 件 ＋ 石料 20 件</small></div>
+<div class="choices" role="group" aria-label="背包容量"><button aria-pressed="true">24 格</button><button aria-pressed="false">48 格</button></div></div>
+<div id="loads" aria-live="polite"></div>
+<div class="bagnote">按空包出发、尽量装满计算，每个方格代表一件材料。</div></div>
+</section>
+<section id="model">
+<div class="number"><span>03</span>经济模拟 · 策略对比</div>
+<div class="modelhead"><h3>手里的钱越多，开市就越早吗？</h3>
+<div class="choices" role="group" aria-label="切换模拟场景"><button aria-pressed="true">基准</button><button aria-pressed="false">移动变慢</button><button aria-pressed="false">短局</button></div></div>
+<div class="plot">
+<div class="chart">
+<div class="row titles"><span>经营策略</span><span>第 30 天余额（金）</span><span>开市时间</span></div>
+<div id="bars"></div>
+</div>
+<aside aria-live="polite"><div id="condition"></div><h4 id="result"></h4><p id="explain"></p></aside></div>
+<div class="source">数据取自 Godot 逐动作模拟，每种策略运行 30 个游戏日。Excel 用于简化试算，开市时间以本图的模拟结果为准。</div>
+</section>
+<section id="files"><h3>项目资料 <span class="eng">Project files</span></h3>
+<div class="resources">
+<a href="system.pdf" target="_blank" rel="noopener"><strong>系统策划案</strong><small>PDF · 10 页</small><span>在线阅读 ↗</span></a>
+<a href="economy.pdf" target="_blank" rel="noopener"><strong>经济与数值设计案</strong><small>PDF · 10 页</small><span>在线阅读 ↗</span></a>
+<a href="simulation.xlsx" download="山谷驿站_数值配置与模拟计算表.xlsx"><strong>数值模拟表</strong><small>Excel · 可调整参数</small><span>下载表格 ↓</span></a>
+<a href="reader-guide.pdf" target="_blank" rel="noopener"><strong>作品集导览</strong><small>PDF</small><span>在线阅读 ↗</span></a>
+<a href="playtest-report.docx" download="山谷驿站_试玩分析与迭代报告.docx"><strong>试玩分析与迭代报告</strong><small>Word · 含记录模板</small><span>下载文档 ↓</span></a>
+<a href="https://github.com/lizhengdesigne/lizhengdesigne.github.io/releases/download/valley-v1/valley-windows.zip" download="山谷驿站_Windows试玩版.zip"><strong>Windows 试玩版</strong><small>解压后双击「启动山谷驿站.bat」</small><span>下载游戏 ↓</span></a>
+</div></section>
+
+<div class="end-detail"><button type="button" data-close>收起《山谷驿站》详情 ↑</button><a href="#other-works">其他作品 ↓</a></div>
+</article>
+<div class="works" id="other-works">
+<a class="piece cassell" href="cassell.pdf" target="_blank" rel="noopener">
+  <div class="plate deck" aria-hidden="true"><span class="glyph"><img src="cassell.jpg" width="74" height="74" alt=""></span></div>
+  <div class="piece-body"><span class="tag">系统与数值策划 · PDF · 29 页</span><h3>龙族：卡塞尔之门 · 养成系统</h3><p>用时序天权路明非的面板比较增伤与最终增伤的收益，结合命轮祈愿、商店兑换和伙伴拜访，分析养成成本。</p><span class="action">阅读拆解 ↗</span></div>
+</a>
+<a class="piece stardew" href="stardew.pdf"><div class="plate study" aria-hidden="true"><span class="glyph"><img src="stardew.jpg" width="74" height="74" alt=""></span></div><div class="piece-body"><span class="tag">系统与数值策划 · PDF · 16 页</span><h3>星露谷物语 · 春季种植系统</h3><p>复活节当晚买了草莓种子，要不要连夜种完？结合收获日历和现金流，比较草莓与防风草的种植收益。</p><span class="action">阅读拆解 ↗</span></div></a>
+<a class="piece zenless" href="zzz.pdf" target="_blank" rel="noopener">
+  <div class="plate signal" aria-hidden="true"><span class="glyph"><img src="zzz.jpg" width="74" height="74" alt=""></span></div>
+  <div class="piece-body"><span class="tag">系统与数值策划 · PDF · 20 页</span><h3>绝区零 · 抽卡系统与数值拆解</h3><p>对比三种保底进度，算清手上的 100 张加密母带在什么情况下能保底拿齐当期角色和专属音擎。</p><span class="action">阅读拆解 ↗</span></div>
+</a>
+<a class="piece wa2" href="white-album-2.pdf" target="_blank" rel="noopener">
+  <div class="plate winter" aria-hidden="true"><span class="glyph"><img src="white-album-2.png" width="74" height="74" alt=""></span></div>
+  <div class="piece-body"><span class="tag">剧情解析 · PDF · 19 页</span><h3>白色相簿2 · 人物关系与剧情分支</h3><p>从学园祭后的告白到五年后的重逢，对照四个结局，分析春希、雪菜和冬马各自的选择。</p></div>
+  <span class="action">阅读解析 ↗</span>
+</a>
+</div></section>
+<section id="games"><div class="titlebar"><h2>游戏经历<span class="eng" lang="en">Game library</span></h2></div><div class="games-grid">
+      <div class="gcard">
+        <h4>沙盒 · 模拟经营</h4>
+        <p><b>我的世界</b>（800h+）· <b>星露谷物语</b>（200h+）· <b>城市天际线</b></p>
+      </div>
+      <div class="gcard">
+        <h4>策略 · SLG</h4>
+        <p><b>万国觉醒</b> · <b>少年三国志</b>（4 年）</p>
+      </div>
+      <div class="gcard">
+        <h4>卡牌 · 构筑</h4>
+        <p><b>剑与远征</b> · <b>月圆之夜</b></p>
+      </div>
+      <div class="gcard gcard-wide">
+        <h4>二次元 · 抽卡</h4>
+        <p><b>龙族：卡塞尔之门</b>（开服玩家 · 攻略投稿两次获官方选用 · 累计付费 5 万+）· <b>原神</b>（4 年 · 1 万+）· <b>崩坏：星穹铁道</b>（开服 · 1 万+）· <b>绝区零</b>（开服 · 1 万+）</p>
+      </div>
+      <div class="gcard">
+        <h4>射击 · FPS</h4>
+        <p><b>CS</b></p>
+      </div>
+      <div class="gcard">
+        <h4>竞技 · MOBA</h4>
+        <p><b>王者荣耀</b>（10 年 · 最高 50 星 · 巅峰赛 1800 分）<br> <b>球球大作战</b>（3 年+ · 全国前 500）</p>
+      </div>
+      <div class="gcard">
+        <h4>休闲 · 关卡</h4>
+        <p><b>开心消消乐</b>（4000 关+）· <b>海滨消消乐</b>（2000 关+）· <b>保卫萝卜</b>系列（全通关）· <b>植物大战僵尸</b>手游系列（全通关）</p>
+      </div>
+      <div class="gcard">
+        <h4>合作 · 派对</h4>
+        <p><b>双人成行</b>（通关）· <b>双影奇境</b>（通关）· <b>胡闹厨房</b>全系列（通关 · 接近全 4 星）· <b>星之卡比</b>（通关 · 全成就）</p>
+      </div>
+      <div class="gcard">
+        <h4>叙事 · 解谜</h4>
+        <p><b>锈湖</b>全系列（通关）· <b>小小梦魇</b> 1 · 2（通关）· <b>灵魂摆渡人</b>（50h+）</p>
+      </div>
+      <div class="gcard">
+        <h4>开放世界</h4>
+        <p><b>GTA5</b>（80h+）· <b>GTA 罪恶都市</b>（200h+）</p>
+      </div>
+      <div class="gcard">
+        <h4>Galgame</h4>
+        <p><b>白色相簿</b> · <b>蛊惑的幼虫</b> · <b>千恋万花</b></p>
+      </div>
+    </div></section>
+</main>
+<footer id="contact" aria-labelledby="about-title">
+  <div class="wrap about-layout">
+    <div class="about-story">
+      <div class="about-label" lang="en">ABOUT / CONTACT</div>
+      <h2 id="about-title">关于我</h2>
+      <p>主要关注模拟经营和卡牌游戏中的资源分配。使用 Godot 制作了 2.5D 模拟经营游戏《山谷驿站》，设计了修路、接单和店铺升级规则。通过模拟 5 种经营策略，比较不同经营方式下的开市时间和第 30 天的资金结余。</p>
+      <p>《龙族：卡塞尔之门》开服玩家，攻略投稿两次获官方选用。养成系统拆解以实际阵容为例，分析各排魂器的速度加成如何影响辅助和主力输出的出手顺序，并测算通过每日拜访补齐命轮进阶所需碎片的时间。</p>
+      <a class="button resume-link" href="resume.pdf" download>下载个人简历
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </a>
+    </div>
+    <dl class="contact-card" aria-label="联系方式与求职信息">
+      <div><dt>邮箱</dt><dd class="email-line">
+        <a id="contact-email" href="mailto:liz200216@163.com">liz200216@163.com</a>
+        <button id="copy-email" type="button" aria-label="复制邮箱地址" hidden>复制</button>
+        <span id="copy-status" role="status"></span>
+      </dd></div>
+      <div><dt>电话</dt><dd><a href="tel:16622555150">166 2255 5150</a></dd></div>
+      <div><dt>求职方向</dt><dd><span>数值策划</span> · <span>系统策划</span> · <span>游戏运营</span></dd></div>
+      <div><dt>教育背景</dt><dd>天津财经大学 <span>· 2028 届</span><br>国民经济学硕士在读</dd></div>
+      <div><dt>常用工具</dt><dd>Python · SQL · Excel · Godot</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<script>
+const stage = document.querySelector('.stage');
+
+const followsPointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+stage.addEventListener('pointermove', event => {
+  if (!followsPointer.matches) return;
+  const box = stage.getBoundingClientRect();
+  stage.style.setProperty('--dx', ((event.clientX - box.left) / box.width - 0.5) * 14 + 'px');
+  stage.style.setProperty('--dy', ((event.clientY - box.top) / box.height - 0.5) * 10 + 'px');
+});
+stage.addEventListener('pointerleave', () => {
+  stage.style.removeProperty('--dx');
+  stage.style.removeProperty('--dy');
+});
+
+if (location.protocol === 'file:') {
+  const resume = document.querySelector('.resume-link');
+  resume.textContent = '查看个人简历 ↗';
+  document.querySelector('nav .pill').textContent = '简历 ↗';
+  document.querySelectorAll('a[href="resume.pdf"]').forEach(link => link.removeAttribute('download'));
+}
+const emailLink = document.getElementById('contact-email');
+const copyButton = document.getElementById('copy-email');
+const copyStatus = document.getElementById('copy-status');
+let resetCopy;
+copyButton.hidden = false;
+copyButton.addEventListener('click', async () => {
+  clearTimeout(resetCopy);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(emailLink.textContent);
+    copied = true;
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(emailLink);
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) selection.removeAllRanges();
+  }
+  copyButton.textContent = copied ? '已复制' : '复制';
+  copyStatus.textContent = copied ? '邮箱已复制' : '已选中邮箱，请手动复制';
+  copyStatus.classList.toggle('manual-copy', !copied);
+  resetCopy = setTimeout(() => {
+    copyButton.textContent = '复制';
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('manual-copy');
+  }, copied ? 2200 : 6000);
+});
+</script><script src="detail.js"></script></body></html>
